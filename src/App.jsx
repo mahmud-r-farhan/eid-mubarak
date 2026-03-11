@@ -1,56 +1,84 @@
 import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import HeroSection from './components/HeroSection.jsx';
+import { motion, AnimatePresence } from 'framer-motion';
+import AnimatedBackground from './components/AnimatedBackground.jsx';
+import HeroSection2026 from './components/HeroSection2026.jsx';
+import CardStudio from './components/CardStudio.jsx';
+import EidiRequest from './components/EidiRequest.jsx';
 import CelebrationEvents from './components/CelebrationEvents.jsx';
-import SacredAnimals from './components/SacredAnimals.jsx';
 import Traditions from './components/Traditions.jsx';
-import Blessings from './components/Blessings.jsx';
+import EidGuide from './components/EidGuide.jsx';
 import Footer from './components/Footer.jsx';
 import {
-  animals,
   traditions,
   celebrations,
   islamicPatterns,
 } from './data/data.js';
 
 function App() {
-  const [scrollY, setScrollY] = useState(0);
-  const [isVisible, setIsVisible] = useState(false);
   const [currentTime, setCurrentTime] = useState(new Date());
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    const handleLoad = () => setIsVisible(true);
-
-    window.addEventListener('scroll', handleScroll);
-    window.addEventListener('load', handleLoad);
-
     const timer = setInterval(() => setCurrentTime(new Date()), 1000);
-
-    setTimeout(() => setIsVisible(true), 100);
+    const loadTimeout = setTimeout(() => setLoading(false), 1800);
 
     return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('load', handleLoad);
       clearInterval(timer);
+      clearTimeout(loadTimeout);
     };
   }, []);
 
-
   return (
-    <motion.div
-      className="min-h-screen bg-gradient-to-br from-emerald-50 via-yellow-50 to-rose-50 overflow-x-hidden"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 1 }}
-    >
-      <HeroSection isVisible={isVisible} currentTime={currentTime} islamicPatterns={islamicPatterns} />
-      <CelebrationEvents celebrations={celebrations} scrollY={scrollY} />
-      <SacredAnimals animals={animals} scrollY={scrollY} />
-      <Traditions traditions={traditions} scrollY={scrollY} />
-      <Blessings scrollY={scrollY} />
+    <div className="min-h-screen bg-[#022c22] text-white selection:bg-amber-500/30 selection:text-amber-200 overflow-x-hidden">
+      {/* Loading screen */}
+      <AnimatePresence>
+        {loading && (
+          <motion.div
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4 }}
+            className="fixed inset-0 z-[100] bg-[#022c22] flex flex-col items-center justify-center"
+          >
+            <motion.div
+              animate={{ rotate: 360 }}
+              transition={{ duration: 1.5, repeat: Infinity, ease: 'linear' }}
+              className="w-16 h-16 border-[3px] border-amber-500/15 border-t-amber-500 rounded-full mb-6"
+            />
+            <h1 className="text-xl font-bold gold-gradient">Eid Mubarak 2026</h1>
+            <p className="text-emerald-600 text-xs mt-2 tracking-[0.2em] uppercase">
+              Loading celebration...
+            </p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <AnimatedBackground />
+
+      <main className="relative z-10">
+        <HeroSection2026 currentTime={currentTime} />
+
+        <section id="studio" className="py-16">
+          <CardStudio />
+        </section>
+        <section id="eidi" className="py-16 bg-black/20">
+          <EidiRequest />
+        </section>
+        <section id="traditions" className="py-16 bg-black/20">
+          <Traditions traditions={traditions} />
+        </section>
+
+        <section id="guide" className="py-16">
+          <EidGuide />
+        </section>
+
+
+
+        <section id="events" className="py-16 bg-emerald-950/30">
+          <CelebrationEvents celebrations={celebrations} />
+        </section>
+      </main>
+
       <Footer islamicPatterns={islamicPatterns} />
-    </motion.div>
+    </div>
   );
 }
 

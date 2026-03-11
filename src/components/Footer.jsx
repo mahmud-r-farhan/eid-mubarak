@@ -1,73 +1,82 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Moon, Star, HandHeart, Gift, Heart } from 'lucide-react';
+import { Moon, Star, HandHeart, Sparkles, Heart } from 'lucide-react';
 
 function Footer({ islamicPatterns }) {
   return (
-    <footer className="bg-gradient-to-r from-emerald-800 via-blue-800 to-purple-800 text-white py-16 px-4">
-      <div className="max-w-6xl mx-auto">
+    <footer className="bg-[#011a12] text-white py-20 px-4 relative overflow-hidden border-t border-emerald-500/10">
+      {/* Decorative background elements */}
+      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-amber-500/50 to-transparent" />
+
+      <div className="max-w-6xl mx-auto relative z-10">
         <motion.div
-          className="text-center mb-12"
+          className="text-center mb-16"
           initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
         >
-          <div className="flex justify-center items-center gap-6 mb-6">
-            <motion.div animate={{ scale: [1, 1.1, 1] }} transition={{ duration: 2, repeat: Infinity }}>
-              <Moon className="w-10 h-10 text-yellow-300" />
+          <div className="flex justify-center items-center gap-6 mb-8">
+            <motion.div animate={{ rotate: 360 }} transition={{ duration: 20, repeat: Infinity, ease: "linear" }}>
+              <Moon className="w-12 h-12 text-amber-500" fill="currentColor" />
             </motion.div>
-            <h3 className="text-4xl font-bold">عيد مبارك</h3>
-            <motion.div animate={{ opacity: [0.5, 1, 0.5], scale: [1, 1.2, 1] }} transition={{ duration: 2, repeat: Infinity }}>
-              <Star className="w-10 h-10 text-yellow-300" />
+            <h3 className="text-5xl font-bold gold-gradient">عيد الفطر</h3>
+            <motion.div animate={{ scale: [1, 1.2, 1] }} transition={{ duration: 3, repeat: Infinity }}>
+              <Star className="w-12 h-12 text-amber-500" fill="currentColor" />
             </motion.div>
           </div>
-          <p className="text-2xl font-semibold text-emerald-100 mb-4">Eid ul Adha Mubarak</p>
-          <p className="text-lg text-emerald-200 mb-6 max-w-3xl mx-auto">
-            May the divine blessings of Allah bring you hope, faith, and joy on Eid ul Adha and forever. May this sacred festival strengthen the bonds of brotherhood and sisterhood among all Muslims worldwide.
+          <p className="text-3xl font-bold text-white mb-6">Eid-ul-Fitr 2026</p>
+          <p className="text-lg text-emerald-100/60 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+            May the blessings of this Holy Month remain in our hearts and guide our paths throughout the year.
+            Enjoy every moment of this Meethi Eid with your loved ones.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16 px-4">
           <motion.div
-            className="text-center hover:border-2 p-6 hover:bg-green-700/60 rounded-lg transition-colors duration-300"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
+            className="text-center group"
+            whileHover={{ y: -10 }}
           >
-            <HandHeart className="w-8 h-8 text-yellow-300 mx-auto mb-3" />
-            <h4 className="text-lg font-semibold mb-2">Unity & Brotherhood</h4>
-            <p className="text-sm text-emerald-200">Celebrating together as one Ummah</p>
+            <div className="w-16 h-16 bg-emerald-950/50 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-amber-500/10 transition-colors">
+              <HandHeart className="w-8 h-8 text-amber-500" />
+            </div>
+            <h4 className="text-xl font-bold mb-3 text-white">Generosity</h4>
+            <p className="text-sm text-emerald-100/50 font-light">Sharing the sweetness of life with everyone around us.</p>
           </motion.div>
+
           <motion.div
-            className="text-center hover:border-2 p-6 hover:bg-green-700/60 rounded-lg transition-colors duration-300"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
+            className="text-center group"
+            whileHover={{ y: -10 }}
           >
-            <Gift className="w-8 h-8 text-yellow-300 mx-auto mb-3" />
-            <h4 className="text-lg font-semibold mb-2">Sacrifice & Devotion</h4>
-            <p className="text-sm text-emerald-200">Following Ibrahim's example of faith</p>
+            <div className="w-16 h-16 bg-emerald-950/50 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-amber-500/10 transition-colors">
+              <Sparkles className="w-8 h-8 text-amber-500" />
+            </div>
+            <h4 className="text-xl font-bold mb-3 text-white">Renewal</h4>
+            <p className="text-sm text-emerald-100/50 font-light">Starting a fresh chapter with a purified heart and soul.</p>
           </motion.div>
+
           <motion.div
-            className="text-center hover:border-2 p-6 hover:bg-green-700/60 rounded-lg transition-colors duration-300"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6 }}
+            className="text-center group"
+            whileHover={{ y: -10 }}
           >
-            <Heart className="w-8 h-8 text-yellow-300 mx-auto mb-3" />
-            <h4 className="text-lg font-semibold mb-2">Love & Compassion</h4>
-            <p className="text-sm text-emerald-200">Sharing blessings with those in need</p>
+            <div className="w-16 h-16 bg-emerald-950/50 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-amber-500/10 transition-colors">
+              <Heart className="w-8 h-8 text-amber-500" />
+            </div>
+            <h4 className="text-xl font-bold mb-3 text-white">Infinite Peace</h4>
+            <p className="text-sm text-emerald-100/50 font-light">Praying for global harmony and endless blessings for humanity.</p>
           </motion.div>
         </div>
 
         <motion.div
-          className="text-center border-t border-emerald-700 pt-8"
+          className="text-center border-t border-emerald-500/10 pt-10"
           initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.8 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
         >
-          <p className="text-sm text-emerald-200">
-            Wishing you and your family a blessed celebration filled with love, peace, happiness, and Allah's infinite mercy
+          <p className="text-emerald-500/40 text-xs font-mono tracking-widest uppercase">
+            Designed with love for the Ummah
+          </p>
+          <p className="text-emerald-500/35 pt-1 text-xs font-mono tracking-widest uppercase">
+            by <a href="https://gravatar.com/floawd" target="_blank" rel="noopener noreferrer" className='underline decoration-wavy hover:decoration-solid'>Mahmud rahman</a>
           </p>
         </motion.div>
       </div>
