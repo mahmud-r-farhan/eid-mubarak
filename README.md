@@ -1,4 +1,4 @@
-# 🌙 Eid-ul-Fitr 2026 — Celebration Portal
+# 🌙 Eid-ul-Fitr 2026 - Celebration Portal
 
 A stunning, interactive web experience to celebrate **Eid-ul-Fitr 2026** — built with React, Tailwind CSS, and Framer Motion. Create personalized Eid greeting cards, request Eidi with beautifully crafted cards, explore Eid traditions, and immerse yourself in the spirit of Eid.
 
@@ -41,6 +41,11 @@ A stunning, interactive web experience to celebrate **Eid-ul-Fitr 2026** — bui
 - Emerald & gold color palette
 
 ---
+
+
+[![Screenshot-2026-03-11-175701.png](https://i.postimg.cc/BZNwg2ns/Screenshot-2026-03-11-175701.png)](https://postimg.cc/yWgP6gRr)
+
+[![Chat-GPT-Image-Mar-11-2026-07-33-13-PM.png](https://i.postimg.cc/gjDJwNV6/Chat-GPT-Image-Mar-11-2026-07-33-13-PM.png)](https://postimg.cc/V0J1p9HY)
 
 ## 🛠️ Tech Stack
 
